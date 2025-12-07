@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PathwayAI — Navigate Your Future (MIS MILESTONE) </title>
+  <meta name="description" content="PathwayAI: AI-powered career navigation for college students. Discover skills, gaps, and personalized next steps." />
+  <style>
+    /* Original variables maintained for components like accent color, but background variables are changed */
+    :root{
+      --bg:#fff0f5; /* Light Pink/Lavender Blush */
+      --card:rgba(255, 255, 255, 0.9); /* Lighter card on light background */
+      --muted:#555; /* Darker muted text for readability on light background */
+      --accent:#7c3aed; 
+      --glass: rgba(0,0,0,0.05); /* Lighter glass effect */
+      --maxw:1100px;
+      /* Font change applied here */
+      font-family:'Times New Roman', Times, serif; 
+    }
+    *{box-sizing:border-box}
+    /* Background change: Linear gradient replaced with solid light pink and text color changed to dark grey */
+    body{
+        margin:0;
+        background:var(--bg); 
+        color:#333; 
+        -webkit-font-smoothing:antialiased
+    }
+    .container{max-width:var(--maxw); margin:48px auto; padding:0 20px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    /* Logo mark background maintained */
+    .logo .mark{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#06b6d4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700; color:white;}
+    h1{font-size:28px;margin:0}
+    p.lead{color:var(--muted); margin-top:8px; max-width:700px}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    /* Card adjusted for light mode */
+    .card{background:var(--card); padding:24px;border-radius:14px; box-shadow:0 6px 24px rgba(0,0,0,0.1); border:1px solid rgba(0,0,0,0.05)}
+
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--accent);border:none;color:white;padding:12px 16px;border-radius:10px;cursor:pointer}
+    /* Ghost button adjusted for light mode */
+    .btn.ghost{background:transparent;border:1px solid var(--accent); color:var(--accent)}
+
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    /* Feature adjusted for light mode */
+    .feature{padding:14px;background:var(--glass);border-radius:10px; border:1px solid rgba(0,0,0,0.1)}
+    .muted{color:var(--muted)}
+
+    /* AI Playground */
+    form.ai-form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    /* Input adjusted for light mode */
+    input[type=text], select, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--muted);background:white;color:inherit}
+    textarea{min-height:80px;resize:vertical}
+    /* Result adjusted for light mode */
+    .result{margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.8); border:1px solid var(--muted)}
+
+    /* sections */
+    section{margin-top:48px}
+    .two-col{display:grid;grid-template-columns:1fr 320px;gap:24px}
+
+    footer{margin-top:64px;padding:24px;text-align:center;color:var(--muted);font-size:13px}
+    a {color:var(--accent)}
+
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .feature-grid{grid-template-columns:1fr}
+      h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">P</div>
+        <div>
+          <strong>PathwayAI</strong>
+          <div class="muted" style="font-size:12px">AI career navigation for college students</div>
+        </div>
+      </div>
+      <nav style="display:flex;gap:12px;align-items:center">
+        <a class="muted" href="#how">How it works</a>
+        <a class="muted" href="#playground">Try demo</a>
+        <button class="btn">Get Started</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>(MIS PROJECT FINAL MILESTONE): Navigate your future with clarity— from class projects to career roles.</h1>
+          <p class="lead">PathwayAI connects your major, interests, and extracurriculars to real career pathways, highlights skill gaps, and suggests actionable next steps so you can build confidence and direction before graduation. BY: ISMARLIN A, ALEXANDRA K, AND NICOLE K</p>
+
+          <div class="card" style="margin-top:18px">
+            <h3 style="margin:0">What PathwayAI does</h3>
+            <div class="feature-grid" style="margin-top:12px">
+              <div class="feature">
+                <strong>Personalized Roadmaps</strong>
+                <div class="muted">Tailored suggestions based on your academic profile and goals.</div>
+              </div>
+              <div class="feature">
+                <strong>Skill Gap Analysis</strong>
+                <div class="muted">Pinpoint skills to build and courses or projects that help.</div>
+              </div>
+              <div class="feature">
+                <strong>Actionable Steps</strong>
+                <div class="muted">Internships, projects, and micro-credentials recommended for you.</div>
+              </div>
+            </div>
+            <div class="cta">
+              <button class="btn">Create Your Roadmap</button>
+              <button class="btn ghost">Learn More</button>
+            </div>
+          </div>
+
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 style="margin:0">Try the AI demo</h3>
+            <p class="muted" style="margin-top:8px">Type your major, a few interests, and one extracurricular to see suggested pathways.</p>
+            <form id="playground" class="ai-form" onsubmit="return false;">
+              <div>
+                <label for="major">Major</label>
+                <input id="major" type="text" placeholder="e.g., Computer Science" />
+              </div>
+              <div>
+                <label for="interests">Top Interests (comma separated)</label>
+                <input id="interests" type="text" placeholder="e.g., ML, product design, education" />
+              </div>
+              <div>
+                <label for="extra">Extracurriculars</label>
+                <input id="extra" type="text" placeholder="e.g., Debate Club, Hackathons" />
+              </div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button id="run" class="btn" onclick="generate()">Generate Pathway</button>
+                <button class="btn ghost" onclick="sample()">Sample Input</button>
+              </div>
+              <div id="result" class="result" aria-live="polite" style="margin-top:10px">
+                <strong>Results will appear here.</strong>
+              </div>
+            </form>
+
+            <small class="muted" style="display:block;margin-top:8px">Note: This is just a demo, in reality we would have installed an AI chatbox :).</small>
+          </div>
+        </aside>
+      </div>
+
+      <section id="how">
+        <div class="card two-col">
+          <div>
+            <h2 style="margin-top:0">How PathwayAI works</h2>
+            <p class="muted">PathwayAI synthesizes your academic background, interests, and extracurricular experiences to recommend career paths and the concrete steps to get there.</p>
+            <ol style="color:var(--muted);margin-top:12px">
+              <li><strong>Data Ingest:</strong> You provide major, courses, interests, and activities.</li>
+              <li><strong>Skill Mapping:</strong> The system maps your inputs to role-required skills.</li>
+              <li><strong>Gap Analysis:</strong> PathwayAI highlights missing skills and provides resources.</li>
+              <li><strong>Roadmap:</strong> Receive step-by-step guidance: projects, internships, and courses.</li>
+            </ol>
+          </div>
+          <div>
+            <div class="card" style="padding:16px">
+              <h3 style="margin:0">For Students</h3>
+              <div class="muted">Quickly understand which careers match your profile and how to prepare for them.</div>
+              <div style="margin-top:10px"><strong>Outcomes:</strong>
+                <ul class="muted">
+                  <li>Clear next steps for internships and projects</li>
+                  <li>Suggested micro-credentials and coursework</li>
+                  <li>CV/portfolio tips tied to target roles</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px;padding:12px;text-align:center">
+              <small class="muted">Interested in an institutional pilot? <a href="#contact">Contact us</a></small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="card">
+          <h2 style="margin:0">Design Principles</h2>
+          <div class="muted" style="margin-top:8px">Trustworthy, action-oriented, privacy-first.</div>
+          <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+            <div class="feature" style="min-width:180px">Privacy-first: student data stays private unless consented.</div>
+            <div class="feature" style="min-width:180px">Actionable: every suggestion links to a concrete step.</div>
+            <div class="feature" style="min-width:180px">Transparent: explainable recommendations.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="card two-col">
+          <div>
+            <h2 style="margin:0">Get started</h2>
+            <p class="muted">Sign up for early access, request a demo, or learn how PathwayAI could be used by your campus career center.</p>
+            <form onsubmit="return false;" style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <input type="text" id="name" placeholder="Your name" />
+              <input type="text" id="email" placeholder="Email address" />
+              <textarea id="message" placeholder="Message (optional)"></textarea>
+              <div style="display:flex;gap:8px">
+                <button class="btn" onclick="submitForm()">Request Demo</button>
+                <button class="btn ghost" onclick="clearForm()">Clear</button>
+              </div>
+              <div id="formResp" class="muted" style="margin-top:8px"></div>
+            </form>
+          </div>
+          <div>
+            <div class="card" style="padding:16px">
+              <h3 style="margin:0">Contact</h3>
+              <div class="muted" style="margin-top:10px">hello@pathwayai.example</div>
+              <div class="muted" style="margin-top:6px">Follow our beta updates on Twitter @PathwayAI</div>
+            </div>
+            <div class="card" style="margin-top:12px;padding:12px;text-align:center">
+              <small class="muted"> Just a reminder, this is only an example of what our website would look like if it were real. None of the buttons are functional because we don’t know how to code yet :).</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> PathwayAI · Privacy · Terms · I Pledge My Honor That I Have Abided By The Stevens Honor System 
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function sample(){
+      document.getElementById('major').value = 'Computer Science';
+      document.getElementById('interests').value = 'machine learning, product design, education';
+      document.getElementById('extra').value = 'Hackathons, Teaching Assistant';
+      generate();
+    }
+
+    function generate(){
+      const major = (document.getElementById('major').value || '').trim();
+      const interests = (document.getElementById('interests').value || '').split(',').map(s=>s.trim()).filter(Boolean);
+      const extra = (document.getElementById('extra').value || '').trim();
+      const result = document.getElementById('result');
+
+      if(!major && interests.length===0 && !extra){
+        result.innerHTML = '<strong class="muted">Please enter at least one input to generate a pathway.</strong>';
+        return;
+      }
+
+      // Simple client-side 'AI' rules to demo functionality.
+      const careers = [];
+      if(/computer|software|cs|engineering/i.test(major) || interests.some(i=>/machine|ml|ai|data/i.test(i))){
+        careers.push('Machine Learning Engineer');
+        careers.push('Data Scientist');
+        careers.push('AI Product Manager');
+      }
+      if(/design|art|ux|ui/i.test(major) || interests.some(i=>/design|ux|product/i.test(i))){
+        careers.push('Product Designer');
+        careers.push('UX Researcher');
+      }
+      if(/education|teaching/i.test(major) || interests.some(i=>/education|teaching/i.test(i)) || /teach/i.test(extra)){
+        careers.push('Instructional Designer');
+        careers.push('EdTech Product Specialist');
+      }
+      if(careers.length===0){
+        careers.push('Business Analyst');
+        careers.push('Associate Consultant');
+      }
+
+      // dedupe and limit
+      const uniqueCareers = [...new Set(careers)].slice(0,4);
+
+      // mock skill gaps based on careers
+      const skills = {
+        'Machine Learning Engineer':['Python programming','Probability & Statistics','ML frameworks (PyTorch/TensorFlow)'],
+        'Data Scientist':['Data wrangling','Statistical modeling','Data visualization'],
+        'AI Product Manager':['Product roadmap','Stakeholder communication','AI product lifecycle'],
+        'Product Designer':['Prototyping','Figma','User research'],
+        'UX Researcher':['Interview methods','Usability testing','Qualitative analysis'],
+        'Instructional Designer':['Curriculum design','Learning theory','Assessment creation'],
+        'EdTech Product Specialist':['EdTech market knowledge','User onboarding','Educational pedagogy'],
+        'Business Analyst':['SQL basics','Process mapping','Stakeholder analysis'],
+        'Associate Consultant':['Problem solving','Presentation skills','Client communication']
+      };
+
+      let html = '<strong>Suggested career matches</strong>\n<ul style="color:var(--muted)">';
+      uniqueCareers.forEach(c=> html += `<li>${c}</li>`);
+      html += '</ul>';
+
+      html += '<strong>Top recommended skills / next steps</strong>';
+      html += '<ul style="color:var(--muted)">';
+      const top = uniqueCareers[0];
+      (skills[top]||['Communication','Project experience','Internships']).slice(0,4).forEach(s=> html += `<li>${s}</li>`);
+      html += '</ul>';
+
+      html += '<strong>Quick action plan</strong>';
+      html += `<div class="muted"><ol>`;
+      html += `<li>Build a small project that showcases ${uniqueCareers[0] ? uniqueCareers[0].toLowerCase() : 'relevant'} skills (1-2 weeks).</li>`;
+      html += `<li>Apply to 3 internships/volunteer roles related to this path.</li>`;
+      html += `<li>Take an online micro-course covering a top skill (e.g., ${ (skills[top]||[])[0] || 'relevant topic' }).</li>`;
+      html += `</ol></div>`;
+
+      result.innerHTML = html;
+    }
+
+    function submitForm(){
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const resp = document.getElementById('formResp');
+      if(!name || !email){
+        resp.textContent = 'Please provide your name and email.'; return;
+      }
+      // In production, post to an API endpoint. This demo simulates success.
+      resp.textContent = 'Thanks! Your demo request has been received. We will contact you at ' + email + '.';
+      setTimeout(()=>{document.getElementById('name').value='';document.getElementById('email').value='';document.getElementById('message').value='';},1200);
+    }
+    function clearForm(){document.getElementById('name').value='';document.getElementById('email').value='';document.getElementById('message').value='';document.getElementById('formResp').textContent=''}
+  </script>
+</body>
+</html>
